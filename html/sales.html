@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Management - Mart POS</title>
+    <link rel="stylesheet" href="css/sales.css">
+</head>
+<body>
+    <div class="sales-container">
+        <!-- Header Section -->
+        <div class="sales-header">
+            <div class="header-left">
+                <h1><i class="fas fa-chart-line text-primary me-2"></i> Sales Management</h1>
+                <p class="text-muted mb-0">Track and manage all your sales transactions</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="newSaleBtn">
+                    <i class="fas fa-cash-register me-2"></i> New Sale
+                </button>
+                <button class="btn btn-outline-primary" id="salesReportBtn">
+                    <i class="fas fa-chart-bar me-2"></i> Generate Report
+                </button>
+                <button class="btn btn-outline-success" id="exportSales">
+                    <i class="fas fa-download me-2"></i> Export CSV
+                </button>
+            </div>
+        </div>
+
+        <!-- Sales Statistics Cards -->
+        <div class="sales-stats-container">
+            <div class="row g-3">
+                <div class="col-md-3 col-sm-6">
+                    <div class="sales-stat-card today">
+                        <div class="stat-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="sales-stat-value">$0.00</h3>
+                            <p class="stat-label">Today's Sales</p>
+                            <div class="stat-trend text-success">
+                                <i class="fas fa-arrow-up"></i> <small>+12%</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="sales-stat-card week">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="sales-stat-value">$0.00</h3>
+                            <p class="stat-label">This Week</p>
+                            <div class="stat-trend text-success">
+                                <i class="fas fa-arrow-up"></i> <small>+8%</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="sales-stat-card month">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="sales-stat-value">$0.00</h3>
+                            <p class="stat-label">This Month</p>
+                            <div class="stat-trend text-warning">
+                                <i class="fas fa-minus"></i> <small>-2%</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="sales-stat-card year">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="sales-stat-value">$0.00</h3>
+                            <p class="stat-label">This Year</p>
+                            <div class="stat-trend text-success">
+                                <i class="fas fa-arrow-up"></i> <small>+15%</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="card filters-card">
+            <div class="card-body">
+                <h5 class="card-title mb-3"><i class="fas fa-filter me-2"></i> Filter Sales</h5>
+                <div class="row g-3">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Date From</label>
+                            <input type="date" id="dateFrom" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Date To</label>
+                            <input type="date" id="dateTo" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select id="statusFilter" class="form-select">
+                                <option value="">All Status</option>
+                                <option value="completed">Completed</option>
+                                <option value="pending">Pending</option>
+                                <option value="cancelled">Cancelled</option>
+                                <option value="refunded">Refunded</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Payment Method</label>
+                            <select id="paymentFilter" class="form-select">
+                                <option value="">All Methods</option>
+                                <option value="cash">Cash</option>
+                                <option value="card">Card</option>
+                                <option value="upi">UPI</option>
+                                <option value="bank_transfer">Bank Transfer</option>
+                                <option value="credit">Credit</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-12 d-flex align-items-end">
+                        <div class="btn-group w-100" role="group">
+                            <button class="quick-date-btn btn btn-outline-primary active" data-period="today">Today</button>
+                            <button class="quick-date-btn btn btn-outline-primary" data-period="week">Week</button>
+                            <button class="quick-date-btn btn btn-outline-primary" data-period="month">Month</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="row mt-3">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-chart-area me-2"></i> Sales Overview</h5>
+                        <div class="chart-options">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <button class="chart-type-btn btn btn-outline-primary active" data-type="line">
+                                    <i class="fas fa-chart-line"></i> Line
+                                </button>
+                                <button class="chart-type-btn btn btn-outline-primary" data-type="bar">
+                                    <i class="fas fa-chart-bar"></i> Bar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-wrapper">
+                            <canvas id="salesChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-trophy text-warning me-2"></i> Top Products</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="topProducts" class="top-products-list">
+                            <div class="text-center py-4">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="text-muted mt-2 mb-0">Loading top products...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Table -->
+        <div class="card mt-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-receipt me-2"></i> Recent Sales</h5>
+                <div class="header-actions">
+                    <button class="btn btn-sm btn-outline-secondary me-2" id="refreshSalesBtn">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                    <span class="badge bg-light text-dark" id="totalSalesCount">0 sales</span>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="15%">Invoice #</th>
+                                <th width="15%">Date & Time</th>
+                                <th width="15%">Customer</th>
+                                <th width="8%" class="text-center">Items</th>
+                                <th width="12%" class="text-end">Subtotal</th>
+                                <th width="10%">Status</th>
+                                <th width="10%">Payment</th>
+                                <th width="10%" class="text-end">Total</th>
+                                <th width="5%" class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                            <tr>
+                                <td colspan="9" class="text-center py-5">
+                                    <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="text-muted mt-2 mb-0">Loading sales data...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="text-muted small">
+                        Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> sales
+                    </div>
+                    <nav aria-label="Sales pagination">
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="row mt-3">
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="stat-icon me-3 bg-success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Completed</h6>
+                                <h3 class="mb-0" id="completedCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="stat-icon me-3 bg-warning">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Pending</h6>
+                                <h3 class="mb-0" id="pendingCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="stat-icon me-3 bg-danger">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Cancelled</h6>
+                                <h3 class="mb-0" id="cancelledCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="stat-icon me-3 bg-info">
+                                <i class="fas fa-undo"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Refunded</h6>
+                                <h3 class="mb-0" id="refundedCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CSS Styles -->
+    <style>
+
+    </style>
+
+    <!-- Include Chart.js from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

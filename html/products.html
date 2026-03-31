@@ -1,0 +1,269 @@
+<!-- This goes into products.html - will be loaded via fetch() into #contentArea -->
+<div class="products-container">
+    <!-- Header with Bulk Actions -->
+    <div class="products-header">
+        <div class="header-left">
+            <h2>Products Management</h2>
+            <div class="bulk-actions" id="bulkActions" style="display: none;">
+                <span id="selectedCount">0 products selected</span>
+                <button class="btn btn-danger btn-sm" id="bulkDeleteBtn">
+                    <i class="fas fa-trash"></i> Delete Selected
+                </button>
+                <button class="btn btn-secondary btn-sm" id="clearSelectionBtn">
+                    Clear Selection
+                </button>
+            </div>
+        </div>
+        <div class="products-actions">
+            <button class="btn btn-primary" id="addProductBtn">
+                <i class="fas fa-plus"></i> Add Product
+            </button>
+            <button class="btn btn-success" id="importProductsBtn">
+                <i class="fas fa-file-import"></i> Import
+            </button>
+            <button class="btn btn-info" id="exportProductsBtn">
+                <i class="fas fa-file-export"></i> Export
+            </button>
+            <button class="btn btn-warning" id="refreshProductsBtn">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="search-filter">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="productSearch" placeholder="Search products...">
+            <button class="btn btn-sm" id="clearSearchBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <select class="filter-select" id="categoryFilter">
+            <option value="">All Categories</option>
+        </select>
+        <select class="filter-select" id="stockFilter">
+            <option value="">All Stock</option>
+            <option value="in-stock">In Stock</option>
+            <option value="low-stock">Low Stock</option>
+            <option value="out-of-stock">Out of Stock</option>
+        </select>
+        <button class="btn btn-secondary" id="clearFiltersBtn">
+            <i class="fas fa-filter-circle-xmark"></i> Clear Filters
+        </button>
+    </div>
+
+    <!-- Products Table -->
+    <div class="products-table-container">
+        <table class="products-table">
+            <thead>
+                <tr>
+                    <th width="50">
+                        <input type="checkbox" id="selectAllCheckbox">
+                    </th>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Barcode</th>
+                    <th>Category</th>
+                    <th>Cost Price</th>
+                    <th>Sale Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="productsTableBody">
+                <tr>
+                    <td colspan="10" class="text-center">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i> Loading products...
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <div class="pagination-info">
+            <span>Showing <span id="showingFrom">0</span>-<span id="showingTo">0</span> of <span id="totalItems">0</span> products</span>
+        </div>
+        <div class="pagination-controls">
+            <button class="page-btn" id="prevPageBtn" disabled>
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <div class="page-numbers" id="pageNumbers"></div>
+            <button class="page-btn" id="nextPageBtn" disabled>
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="page-size">
+            <select id="pageSizeSelect">
+                <option value="10">10 per page</option>
+                <option value="25" selected>25 per page</option>
+                <option value="50">50 per page</option>
+                <option value="100">100 per page</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- Product Form Modal -->
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Add New Product</h3>
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+        </div>
+        <form id="productForm" class="product-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input type="text" id="productName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="categorySelect">Category *</label>
+                    <select id="categorySelect" required>
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group barcode-scanner">
+                    <label for="barcode">Barcode / SKU *</label>
+                    <input type="text" id="barcode" required>
+                    <button type="button" class="btn btn-sm scan-btn" id="generateBarcodeBtn">
+                        <i class="fas fa-barcode"></i> Generate
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="supplier">Supplier</label>
+                    <input type="text" id="supplier">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="costPrice">Cost Price *</label>
+                    <div class="input-with-symbol">
+                        <span>₹</span>
+                        <input type="number" id="costPrice" step="0.01" min="0" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="salePrice">Sale Price *</label>
+                    <div class="input-with-symbol">
+                        <span>₹</span>
+                        <input type="number" id="salePrice" step="0.01" min="0" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="stock">Initial Stock *</label>
+                    <input type="number" id="stock" min="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="minStock">Minimum Stock Level</label>
+                    <input type="number" id="minStock" min="0" value="10">
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="description">Description</label>
+                <textarea id="description" rows="3" placeholder="Enter product description..."></textarea>
+            </div>
+            
+            <div class="form-group full-width">
+                <label>Product Image</label>
+                <div class="image-upload-area" id="imageUploadArea">
+                    <input type="file" id="productImage" accept="image/*" hidden>
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload product image</p>
+                        <span>PNG, JPG up to 2MB</span>
+                    </div>
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <img id="previewImage" alt="Preview">
+                        <button type="button" class="remove-image" id="removeImageBtn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <input type="hidden" id="productId">
+        </form>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+            <button class="btn btn-primary" id="saveProductBtn">Save Product</button>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal" id="confirmModal">
+    <div class="modal-content">
+        <div class="modal-body">
+            <div class="confirm-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3 id="confirmTitle">Confirm Action</h3>
+            <p id="confirmMessage">Are you sure you want to perform this action?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+            <button class="btn btn-danger" id="confirmOkBtn">Yes, Proceed</button>
+        </div>
+    </div>
+</div>
+
+<!-- Import Modal -->
+<div class="modal" id="importModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Import Products</h3>
+            <button class="modal-close" id="closeImportModalBtn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="import-instructions">
+                <p><strong>Instructions:</strong></p>
+                <ul>
+                    <li>Download the template file first</li>
+                    <li>Fill in your product data</li>
+                    <li>Upload the completed file</li>
+                </ul>
+            </div>
+            <div class="import-actions">
+                <button class="btn btn-info" id="downloadTemplateBtn">
+                    <i class="fas fa-download"></i> Download Template
+                </button>
+                <div class="upload-area">
+                    <input type="file" id="importFile" accept=".csv,.xlsx" hidden>
+                    <div class="upload-box" id="uploadBox">
+                        <i class="fas fa-file-upload"></i>
+                        <p>Drop your file here or click to browse</p>
+                        <small>Supports CSV and Excel files</small>
+                    </div>
+                </div>
+            </div>
+            <div class="import-progress" id="importProgress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Importing...</div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelImportBtn">Cancel</button>
+            <button class="btn btn-primary" id="processImportBtn" disabled>Start Import</button>
+        </div>
+    </div>
+</div>

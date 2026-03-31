@@ -1,0 +1,576 @@
+<!-- html/inventory.html -->
+<div class="inventory-container">
+    <div class="inventory-header">
+        <h2><i class="fas fa-boxes"></i> Inventory Management</h2>
+        <div class="inventory-actions">
+            <button class="btn btn-primary" id="addStockBtn">
+                <i class="fas fa-plus"></i> Add Stock
+            </button>
+            <button class="btn btn-warning" id="adjustStockBtn">
+                <i class="fas fa-exchange-alt"></i> Adjust Stock
+            </button>
+            <button class="btn btn-info" id="stockTransferBtn">
+                <i class="fas fa-truck-moving"></i> Transfer
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="quick-stats">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-box"></i>
+            </div>
+            <div class="stat-content">
+                <h3 id="totalItems">0</h3>
+                <p>Total Items</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background: #fef3c7; color: #d97706;">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-content">
+                <h3 id="lowStockCount">0</h3>
+                <p>Low Stock</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background: #fee2e2; color: #dc2626;">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3 id="outOfStockCount">0</h3>
+                <p>Out of Stock</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background: #d1fae5; color: #059669;">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stat-content">
+                <h3 id="totalValue">$0</h3>
+                <p>Total Value</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventory Tabs -->
+    <div class="inventory-tabs">
+        <button class="tab-btn active" data-tab="overview">
+            <i class="fas fa-chart-pie"></i> Overview
+        </button>
+        <button class="tab-btn" data-tab="stock">
+            <i class="fas fa-boxes"></i> Stock Levels
+        </button>
+        <button class="tab-btn" data-tab="movement">
+            <i class="fas fa-exchange-alt"></i> Movement
+        </button>
+        <button class="tab-btn" data-tab="alerts">
+            <i class="fas fa-bell"></i> Alerts
+        </button>
+        <button class="tab-btn" data-tab="reports">
+            <i class="fas fa-chart-bar"></i> Reports
+        </button>
+    </div>
+
+    <!-- Tab Contents -->
+    <div class="tab-contents">
+        <!-- Overview Tab -->
+        <div id="overviewTab" class="tab-content active">
+            <div class="row">
+                <div class="col-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-list"></i> Inventory Items</h5>
+                            <div class="table-controls">
+                                <input type="text" id="searchInventory" placeholder="Search inventory..." class="form-control-sm">
+                                <button class="btn btn-sm btn-primary" id="refreshBtn">
+                                    <i class="fas fa-sync"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>SKU</th>
+                                            <th>Category</th>
+                                            <th>Current Stock</th>
+                                            <th>Min Level</th>
+                                            <th>Value</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inventoryTableBody">
+                                        <tr>
+                                            <td colspan="7" class="text-center">
+                                                <div class="spinner-border spinner-border-sm" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                                Loading inventory...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-bolt"></i> Quick Stock Update</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="quickUpdateForm">
+                                <div class="mb-3">
+                                    <label for="productSelect" class="form-label">Product</label>
+                                    <select id="productSelect" class="form-select" required>
+                                        <option value="">Select Product</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="adjustmentType" class="form-label">Adjustment Type</label>
+                                    <select id="adjustmentType" class="form-select" required>
+                                        <option value="add">Add Stock</option>
+                                        <option value="remove">Remove Stock</option>
+                                        <option value="set">Set Exact Quantity</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="quantity" class="form-label">Quantity</label>
+                                    <input type="number" id="quantity" class="form-control" min="1" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="reason" class="form-label">Reason/Notes</label>
+                                    <input type="text" id="reason" class="form-control" placeholder="Enter reason for adjustment">
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-check"></i> Update Stock
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h5><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="stockAlerts">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i> Loading alerts...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock Levels Tab -->
+        <div id="stockTab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-boxes"></i> Stock Levels Management</h5>
+                    <div class="header-actions">
+                        <button class="btn btn-success" id="exportBtn">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn btn-warning" id="bulkUpdateBtn">
+                            <i class="fas fa-edit"></i> Bulk Update
+                        </button>
+                        <button class="btn btn-danger" id="reorderBtn">
+                            <i class="fas fa-shopping-cart"></i> Generate Reorder List
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAll"></th>
+                                    <th>Product</th>
+                                    <th>SKU</th>
+                                    <th>Current Stock</th>
+                                    <th>Min Stock</th>
+                                    <th>Max Stock</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stockTableBody">
+                                <tr>
+                                    <td colspan="8" class="text-center">Loading stock data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Movement Tab -->
+        <div id="movementTab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-history"></i> Stock Movement History</h5>
+                    <div class="filters">
+                        <select id="movementFilter" class="form-select-sm">
+                            <option value="all">All Transactions</option>
+                            <option value="purchase">Purchases</option>
+                            <option value="sale">Sales</option>
+                            <option value="adjustment">Adjustments</option>
+                            <option value="return">Returns</option>
+                        </select>
+                        <input type="date" id="dateFrom" class="form-control-sm">
+                        <input type="date" id="dateTo" class="form-control-sm">
+                        <button class="btn btn-sm btn-primary" id="filterBtn">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="stockHistory">
+                        <div class="text-center py-4">
+                            <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Loading stock movement history...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts Tab -->
+        <div id="alertsTab" class="tab-content">
+            <div class="row">
+                <div class="col-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-bell"></i> Stock Alerts & Notifications</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="alertsList">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i> Loading alerts...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-cog"></i> Alert Settings</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="alertSettingsForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Low Stock Threshold (%)</label>
+                                    <input type="range" class="form-range" id="lowStockThreshold" min="0" max="100" value="20">
+                                    <div class="d-flex justify-content-between">
+                                        <small>0%</small>
+                                        <small id="thresholdValue">20%</small>
+                                        <small>100%</small>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Notification Methods</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="emailAlerts" checked>
+                                        <label class="form-check-label" for="emailAlerts">Email Alerts</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="inAppAlerts" checked>
+                                        <label class="form-check-label" for="inAppAlerts">In-App Alerts</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="smsAlerts">
+                                        <label class="form-check-label" for="smsAlerts">SMS Alerts</label>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Alert Frequency</label>
+                                    <select class="form-select" id="alertFrequency">
+                                        <option value="immediate">Immediate</option>
+                                        <option value="daily">Daily Summary</option>
+                                        <option value="weekly">Weekly Summary</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-save"></i> Save Settings
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Reports Tab -->
+        <div id="reportsTab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-bar"></i> Inventory Reports</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="list-group">
+                                <a href="#" class="list-group-item list-group-item-action active" data-report="stock-level">
+                                    <i class="fas fa-box"></i> Stock Level Report
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action" data-report="movement">
+                                    <i class="fas fa-exchange-alt"></i> Movement Report
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action" data-report="valuation">
+                                    <i class="fas fa-dollar-sign"></i> Stock Valuation
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action" data-report="low-stock">
+                                    <i class="fas fa-exclamation-triangle"></i> Low Stock Report
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action" data-report="expiry">
+                                    <i class="fas fa-calendar-times"></i> Expiry Report
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div id="reportContent">
+                                <div class="text-center py-5">
+                                    <i class="fas fa-chart-bar fa-3x text-muted mb-3"></i>
+                                    <h4>Select a Report</h4>
+                                    <p class="text-muted">Choose a report from the menu to view inventory analytics</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Stock Adjustment -->
+<div class="modal fade" id="adjustStockModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Adjust Stock</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="adjustStockForm">
+                    <input type="hidden" id="adjustProductId">
+                    <div class="mb-3">
+                        <label class="form-label">Product</label>
+                        <input type="text" id="adjustProductName" class="form-control" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Current Stock</label>
+                        <input type="text" id="adjustCurrentStock" class="form-control" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Adjustment Type</label>
+                        <select id="adjustType" class="form-select">
+                            <option value="add">Add Stock</option>
+                            <option value="remove">Remove Stock</option>
+                            <option value="set">Set Exact Quantity</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Quantity</label>
+                        <input type="number" id="adjustQuantity" class="form-control" min="1" value="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reason</label>
+                        <textarea id="adjustReason" class="form-control" rows="3" placeholder="Enter reason for adjustment..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveAdjustment">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast for notifications -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="inventoryToast" class="toast" role="alert">
+        <div class="toast-header">
+            <strong class="me-auto">Inventory</strong>
+            <small>Just now</small>
+            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body"></div>
+    </div>
+</div>
+
+<style>
+    .inventory-container {
+        padding: 20px;
+    }
+    
+    .inventory-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    .inventory-actions {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .quick-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: transform 0.3s;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        background: #e0f2fe;
+        color: #0369a1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+    
+    .stat-content h3 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: bold;
+    }
+    
+    .stat-content p {
+        margin: 5px 0 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+    
+    .inventory-tabs {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .tab-btn {
+        padding: 10px 20px;
+        border: none;
+        background: none;
+        border-bottom: 3px solid transparent;
+        cursor: pointer;
+        color: #6b7280;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+    }
+    
+    .tab-btn:hover {
+        color: #4361ee;
+        border-bottom-color: #4361ee;
+    }
+    
+    .tab-btn.active {
+        color: #4361ee;
+        border-bottom-color: #4361ee;
+        background: rgba(67, 97, 238, 0.1);
+    }
+    
+    .tab-content {
+        display: none;
+    }
+    
+    .tab-content.active {
+        display: block;
+    }
+    
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .header-actions, .table-controls, .filters {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    
+    .form-select-sm, .form-control-sm {
+        width: auto !important;
+    }
+    
+    .stock-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    
+    .stock-badge.in-stock {
+        background: #d1fae5;
+        color: #065f46;
+    }
+    
+    .stock-badge.low-stock {
+        background: #fef3c7;
+        color: #92400e;
+    }
+    
+    .stock-badge.out-of-stock {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+    
+    .badge {
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    
+    .bg-success { background: #10b981; }
+    .bg-warning { background: #f59e0b; }
+    .bg-danger { background: #ef4444; }
+    .bg-info { background: #0ea5e9; }
+    .bg-secondary { background: #6b7280; }
+</style>

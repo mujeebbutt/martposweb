@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Mart POS</title>
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="company-logo">
+                    <i class="fas fa-store"></i>
+                    <h1>Mart POS</h1>
+                </div>
+                <p>Create your account</p>
+            </div>
+
+            <div class="auth-body">
+                <!-- Progress Steps -->
+                <div class="registration-progress">
+                    <div class="progress-step active" data-step="1">1</div>
+                    <div class="progress-step" data-step="2">2</div>
+                    <div class="progress-step" data-step="3">3</div>
+                </div>
+
+                <!-- Messages -->
+                <div class="error-message" id="errorMessage"></div>
+                <div class="success-message" id="successMessage"></div>
+
+                <!-- Step 1: Business Info -->
+                <form id="registerForm" class="auth-form">
+                    <div id="step1" class="step-content active">
+                        <h3 style="margin-bottom: 20px;">Business Information</h3>
+
+                        <div class="form-group">
+                            <label for="storeName">Store Name</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-store input-icon"></i>
+                                <input type="text" id="storeName" class="auth-input" placeholder="Your store name"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Store Type</label>
+                            <div class="category-options">
+                                <div class="category-option selected" data-type="grocery">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Grocery
+                                </div>
+                                <div class="category-option" data-type="supermarket">
+                                    <i class="fas fa-store-alt"></i>
+                                    Supermarket
+                                </div>
+                                <div class="category-option" data-type="convenience">
+                                    <i class="fas fa-concierge-bell"></i>
+                                    Convenience
+                                </div>
+                                <div class="category-option" data-type="other">
+                                    <i class="fas fa-store"></i>
+                                    Other
+                                </div>
+                            </div>
+                            <input type="hidden" id="storeType" value="grocery">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" id="phone" class="auth-input" placeholder="+1 (555) 123-4567"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="nav-buttons">
+                            <button type="button" class="btn" disabled></button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Account Info -->
+                    <div id="step2" class="step-content">
+                        <h3 style="margin-bottom: 20px;">Account Information</h3>
+
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="fullName" class="auth-input" placeholder="Your full name"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="email" class="auth-input" placeholder="you@example.com"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="password" class="auth-input" placeholder="Create a password"
+                                    required>
+                                <button type="button" class="password-toggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="confirmPassword" class="auth-input"
+                                    placeholder="Confirm your password" required>
+                            </div>
+                        </div>
+
+                        <div class="nav-buttons">
+                            <button type="button" class="btn" onclick="prevStep()">Back</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Confirmation -->
+                    <div id="step3" class="step-content">
+                        <h3 style="margin-bottom: 20px;">Confirmation</h3>
+
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                            <h4 style="margin-bottom: 12px; font-size: 16px;">Review Details</h4>
+                            <div style="display: grid; gap: 8px; font-size: 14px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--gray);">Store:</span>
+                                    <span id="reviewStore">-</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--gray);">Type:</span>
+                                    <span id="reviewType">-</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--gray);">Name:</span>
+                                    <span id="reviewName">-</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--gray);">Email:</span>
+                                    <span id="reviewEmail">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="terms-checkbox">
+                            <label>
+                                <input type="checkbox" id="terms" required>
+                                <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy
+                                        Policy</a></span>
+                            </label>
+                        </div>
+
+                        <div class="nav-buttons">
+                            <button type="button" class="btn" onclick="prevStep()">Back</button>
+                            <button type="submit" class="btn btn-primary">Create Account</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="login.html">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Category selection
+            document.querySelectorAll('.category-option').forEach(option => {
+                option.addEventListener('click', function () {
+                    document.querySelectorAll('.category-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    document.getElementById('storeType').value = this.dataset.type;
+                });
+            });
+
+            // Password toggle
+            document.querySelector('.password-toggle').addEventListener('click', function () {
+                const passwordInput = document.getElementById('password');
+                const type = passwordInput.type === 'password' ? 'text' : 'password';
+                passwordInput.type = type;
+                this.innerHTML = type === 'password'
+                    ? '<i class="fas fa-eye"></i>'
+                    : '<i class="fas fa-eye-slash"></i>';
+            });
+
+            // Form submission
+            document.getElementById('registerForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                registerAccount();
+            });
+        });
+
+        function nextStep() {
+            if (!validateStep(currentStep)) return;
+
+            if (currentStep < totalSteps) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                updateProgress();
+
+                if (currentStep === 3) {
+                    updateReview();
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            document.querySelectorAll('.progress-step').forEach(step => {
+                const stepNum = parseInt(step.dataset.step);
+                if (stepNum <= currentStep) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+        }
+
+        function validateStep(step) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.classList.remove('active');
+
+            switch (step) {
+                case 1:
+                    const storeName = document.getElementById('storeName').value.trim();
+                    const phone = document.getElementById('phone').value.trim();
+
+                    if (!storeName) {
+                        showError('Please enter store name');
+                        document.getElementById('storeName').focus();
+                        return false;
+                    }
+
+                    if (!phone) {
+                        showError('Please enter phone number');
+                        document.getElementById('phone').focus();
+                        return false;
+                    }
+
+                    return true;
+
+                case 2:
+                    const fullName = document.getElementById('fullName').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const password = document.getElementById('password').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+
+                    if (!fullName) {
+                        showError('Please enter your full name');
+                        document.getElementById('fullName').focus();
+                        return false;
+                    }
+
+                    if (!email) {
+                        showError('Please enter email address');
+                        document.getElementById('email').focus();
+                        return false;
+                    }
+
+                    if (!validateEmail(email)) {
+                        showError('Please enter a valid email address');
+                        document.getElementById('email').focus();
+                        return false;
+                    }
+
+                    if (!password) {
+                        showError('Please create a password');
+                        document.getElementById('password').focus();
+                        return false;
+                    }
+
+                    if (password.length < 6) {
+                        showError('Password must be at least 6 characters');
+                        document.getElementById('password').focus();
+                        return false;
+                    }
+
+                    if (password !== confirmPassword) {
+                        showError('Passwords do not match');
+                        document.getElementById('confirmPassword').focus();
+                        return false;
+                    }
+
+                    return true;
+
+                case 3:
+                    if (!document.getElementById('terms').checked) {
+                        showError('Please agree to the Terms of Service');
+                        return false;
+                    }
+                    return true;
+            }
+        }
+
+        function updateReview() {
+            document.getElementById('reviewStore').textContent = document.getElementById('storeName').value;
+            document.getElementById('reviewType').textContent = document.getElementById('storeType').value;
+            document.getElementById('reviewName').textContent = document.getElementById('fullName').value;
+            document.getElementById('reviewEmail').textContent = document.getElementById('email').value;
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+            errorDiv.classList.add('active');
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            successDiv.classList.add('active');
+        }
+
+        async function registerAccount() {
+            if (!validateStep(1) || !validateStep(2) || !validateStep(3)) {
+                return;
+            }
+
+            const btn = document.querySelector('#step3 .btn-primary');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+            btn.disabled = true;
+
+            // Collect form data
+            const formData = {
+                storeName: document.getElementById('storeName').value,
+                storeType: document.getElementById('storeType').value,
+                phone: document.getElementById('phone').value,
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                terms: true
+            };
+
+            try {
+                // DEBUG: Show what we're sending
+                console.log('Sending registration data:', formData);
+
+                // Call the PHP API
+                const response = await fetch('../php/api/auth/register.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                // DEBUG: Check response
+                console.log('Response status:', response.status);
+
+                // Try to get response as text first for debugging
+                const responseText = await response.text();
+                console.log('Response text:', responseText);
+
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (e) {
+                    console.error('Failed to parse JSON:', e);
+                    throw new Error('Invalid server response: ' + responseText);
+                }
+
+                console.log('Parsed result:', result);
+
+                if (result.success) {
+                    showSuccess('Account created successfully! Redirecting to dashboard...');
+
+                    // Store in localStorage for session management
+                    localStorage.setItem('auth_token', 'active');
+                    localStorage.setItem('user', JSON.stringify(result.user));
+
+                    // Redirect to main dashboard
+                    setTimeout(() => {
+                        window.location.href = '../index.html';
+                    }, 1500);
+                } else {
+                    showError(result.message || 'Registration failed');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+
+            } catch (error) {
+                console.error('Registration error:', error);
+                showError('Server error. Please try again. Error: ' + error.message);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

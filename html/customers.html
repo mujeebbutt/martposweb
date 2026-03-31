@@ -1,0 +1,174 @@
+<!-- html/customers.html - ONLY CONTENT, no <html>, <head>, or <body> -->
+<div class="customers-container">
+    <!-- Header -->
+    <div class="customers-header">
+        <div class="header-left">
+            <h2><i class="fas fa-users"></i> Customer Management</h2>
+            <p class="text-muted">Manage your customers and loyalty programs</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-primary" id="addCustomerBtn">
+                <i class="fas fa-user-plus"></i> Add Customer
+            </button>
+            <button class="btn btn-outline-primary" id="refreshCustomers">
+                <i class="fas fa-sync"></i> Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="customer-stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: #e0f2fe; color: #0369a1;">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-content">
+                <h3 id="totalCustomers">0</h3>
+                <p>Total Customers</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background: #d1fae5; color: #059669;">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <div class="stat-content">
+                <h3 id="activeCustomers">0</h3>
+                <p>Active Customers</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background: #fef3c7; color: #d97706;">
+                <i class="fas fa-crown"></i>
+            </div>
+            <div class="stat-content">
+                <h3 id="vipCustomers">0</h3>
+                <p>VIP Customers</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background: #fce7f3; color: #be185d;">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stat-content">
+                <h3 id="totalRevenue">$0</h3>
+                <p>Total Revenue</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="customer-filters">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="customerSearch" placeholder="Search customers by name, email, or phone...">
+        </div>
+        
+        <div class="filter-controls">
+            <select id="membershipFilter" class="form-select">
+                <option value="">All Memberships</option>
+                <option value="regular">Regular</option>
+                <option value="premium">Premium</option>
+                <option value="vip">VIP</option>
+            </select>
+            
+            <select id="statusFilter" class="form-select">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+            
+            <button class="btn btn-primary" id="applyFilters">
+                <i class="fas fa-filter"></i> Apply
+            </button>
+            <button class="btn btn-outline-secondary" id="clearFilters">
+                <i class="fas fa-times"></i> Clear
+            </button>
+        </div>
+    </div>
+
+    <!-- Customer Groups -->
+    <div class="customer-groups">
+        <h5>Customer Segments</h5>
+        <div class="groups-grid">
+            <div class="group-card active" data-group="all">
+                <div class="group-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="group-info">
+                    <h6>All Customers</h6>
+                    <span id="allCount">0</span>
+                </div>
+            </div>
+            
+            <div class="group-card" data-group="regular">
+                <div class="group-icon" style="background: #dbeafe; color: #1d4ed8;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="group-info">
+                    <h6>Regular</h6>
+                    <span id="regularCount">0</span>
+                </div>
+            </div>
+            
+            <div class="group-card" data-group="premium">
+                <div class="group-icon" style="background: #fef3c7; color: #d97706;">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="group-info">
+                    <h6>Premium</h6>
+                    <span id="premiumCount">0</span>
+                </div>
+            </div>
+            
+            <div class="group-card" data-group="vip">
+                <div class="group-icon" style="background: #fce7f3; color: #be185d;">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="group-info">
+                    <h6>VIP</h6>
+                    <span id="vipCount">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customers Table -->
+    <div class="card">
+        <div class="card-header">
+            <h5>Customer List</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">
+                                <input type="checkbox" id="selectAllCustomers">
+                            </th>
+                            <th>Customer</th>
+                            <th>Contact</th>
+                            <th>Membership</th>
+                            <th>Total Spent</th>
+                            <th>Loyalty Points</th>
+                            <th>Last Purchase</th>
+                            <th>Status</th>
+                            <th style="width: 120px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody">
+                        <!-- Content will be loaded by JavaScript -->
+                        <tr>
+                            <td colspan="9" class="loading-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading customers...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

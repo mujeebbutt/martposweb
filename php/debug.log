@@ -1,0 +1,299 @@
+[2025-12-22 16:36:06] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:36:06] Request Method: POST
+[2025-12-22 16:36:06] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:36:06] Content Type: application/json
+[2025-12-22 16:36:06] Raw input received: {"username":"ashrafbutt","password":"ashraf123"}
+[2025-12-22 16:36:06] Decoded data: Array
+(
+    [username] => ashrafbutt
+    [password] => ashraf123
+)
+
+[2025-12-22 16:36:06] Processing login for username: 'ashrafbutt'
+[2025-12-22 16:36:06] Password length: 9 characters
+[2025-12-22 16:36:06] Checking if user exists in database...
+[2025-12-22 16:36:06] User 'ashrafbutt' exists: NO
+[2025-12-22 16:36:06] FAILURE: Invalid credentials for user 'ashrafbutt'
+[2025-12-22 16:36:06] Available users: admin, manager, cashier1, test
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:36:16] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:36:16] Request Method: POST
+[2025-12-22 16:36:16] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:36:16] Content Type: application/json
+[2025-12-22 16:36:16] Raw input received: {"username":"manager","password":"admin123"}
+[2025-12-22 16:36:16] Decoded data: Array
+(
+    [username] => manager
+    [password] => admin123
+)
+
+[2025-12-22 16:36:16] Processing login for username: 'manager'
+[2025-12-22 16:36:16] Password length: 8 characters
+[2025-12-22 16:36:16] Checking if user exists in database...
+[2025-12-22 16:36:16] User 'manager' exists: YES
+[2025-12-22 16:36:16] Expected password: 'admin123'
+[2025-12-22 16:36:16] Provided password matches: YES
+[2025-12-22 16:36:16] SUCCESS: Login successful for user 'manager'
+[2025-12-22 16:36:16] Session ID: uu5s221lu3rb3di7r9nsfado61
+[2025-12-22 16:36:16] User data stored in session: Array
+(
+    [id] => 2
+    [username] => manager
+    [full_name] => Store Manager
+    [role] => manager
+    [email] => manager@martpos.com
+)
+
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:36:19] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:36:19] Request Method: POST
+[2025-12-22 16:36:19] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:36:19] Content Type: application/json
+[2025-12-22 16:36:19] Raw input received: {"username":"ashrafbutt","password":"ashraf123"}
+[2025-12-22 16:36:19] Decoded data: Array
+(
+    [username] => ashrafbutt
+    [password] => ashraf123
+)
+
+[2025-12-22 16:36:19] Processing login for username: 'ashrafbutt'
+[2025-12-22 16:36:19] Password length: 9 characters
+[2025-12-22 16:36:19] Checking if user exists in database...
+[2025-12-22 16:36:19] User 'ashrafbutt' exists: NO
+[2025-12-22 16:36:19] FAILURE: Invalid credentials for user 'ashrafbutt'
+[2025-12-22 16:36:19] Available users: admin, manager, cashier1, test
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:36:22] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:36:22] Request Method: POST
+[2025-12-22 16:36:22] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:36:22] Content Type: application/json
+[2025-12-22 16:36:22] Raw input received: {"username":"cashier1","password":"admin123"}
+[2025-12-22 16:36:22] Decoded data: Array
+(
+    [username] => cashier1
+    [password] => admin123
+)
+
+[2025-12-22 16:36:22] Processing login for username: 'cashier1'
+[2025-12-22 16:36:22] Password length: 8 characters
+[2025-12-22 16:36:22] Checking if user exists in database...
+[2025-12-22 16:36:22] User 'cashier1' exists: YES
+[2025-12-22 16:36:22] Expected password: 'admin123'
+[2025-12-22 16:36:22] Provided password matches: YES
+[2025-12-22 16:36:22] SUCCESS: Login successful for user 'cashier1'
+[2025-12-22 16:36:22] Session ID: gir8b0f9ojqffdk82369282o9s
+[2025-12-22 16:36:22] User data stored in session: Array
+(
+    [id] => 3
+    [username] => cashier1
+    [full_name] => John Cashier
+    [role] => cashier
+    [email] => cashier@martpos.com
+)
+
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:36:26] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:36:26] Request Method: POST
+[2025-12-22 16:36:26] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:36:26] Content Type: application/json
+[2025-12-22 16:36:26] Raw input received: {"username":"admin","password":"admin123"}
+[2025-12-22 16:36:26] Decoded data: Array
+(
+    [username] => admin
+    [password] => admin123
+)
+
+[2025-12-22 16:36:26] Processing login for username: 'admin'
+[2025-12-22 16:36:26] Password length: 8 characters
+[2025-12-22 16:36:26] Checking if user exists in database...
+[2025-12-22 16:36:26] User 'admin' exists: YES
+[2025-12-22 16:36:26] Expected password: 'admin123'
+[2025-12-22 16:36:26] Provided password matches: YES
+[2025-12-22 16:36:26] SUCCESS: Login successful for user 'admin'
+[2025-12-22 16:36:26] Session ID: pi3lm6dq8ounhkoofolb8ca3bv
+[2025-12-22 16:36:26] User data stored in session: Array
+(
+    [id] => 1
+    [username] => admin
+    [full_name] => Administrator
+    [role] => admin
+    [email] => admin@martpos.com
+)
+
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:36:33] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:36:33] Request Method: POST
+[2025-12-22 16:36:33] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:36:33] Content Type: application/json
+[2025-12-22 16:36:33] Raw input received: {"username":"admin","password":"admin123"}
+[2025-12-22 16:36:33] Decoded data: Array
+(
+    [username] => admin
+    [password] => admin123
+)
+
+[2025-12-22 16:36:33] Processing login for username: 'admin'
+[2025-12-22 16:36:33] Password length: 8 characters
+[2025-12-22 16:36:33] Checking if user exists in database...
+[2025-12-22 16:36:33] User 'admin' exists: YES
+[2025-12-22 16:36:33] Expected password: 'admin123'
+[2025-12-22 16:36:33] Provided password matches: YES
+[2025-12-22 16:36:33] SUCCESS: Login successful for user 'admin'
+[2025-12-22 16:36:33] Session ID: 6btmtls4oi3a074l016jm1cvr9
+[2025-12-22 16:36:33] User data stored in session: Array
+(
+    [id] => 1
+    [username] => admin
+    [full_name] => Administrator
+    [role] => admin
+    [email] => admin@martpos.com
+)
+
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:36:36] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:36:36] Request Method: POST
+[2025-12-22 16:36:36] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:36:36] Content Type: application/json
+[2025-12-22 16:36:36] Raw input received: {"username":"ashrafbutt","password":"ashraf123"}
+[2025-12-22 16:36:36] Decoded data: Array
+(
+    [username] => ashrafbutt
+    [password] => ashraf123
+)
+
+[2025-12-22 16:36:36] Processing login for username: 'ashrafbutt'
+[2025-12-22 16:36:36] Password length: 9 characters
+[2025-12-22 16:36:36] Checking if user exists in database...
+[2025-12-22 16:36:36] User 'ashrafbutt' exists: NO
+[2025-12-22 16:36:36] FAILURE: Invalid credentials for user 'ashrafbutt'
+[2025-12-22 16:36:36] Available users: admin, manager, cashier1, test
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:36:39] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:36:39] Request Method: POST
+[2025-12-22 16:36:39] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:36:39] Content Type: application/json
+[2025-12-22 16:36:39] Raw input received: {"username":"admin","password":"admin123"}
+[2025-12-22 16:36:39] Decoded data: Array
+(
+    [username] => admin
+    [password] => admin123
+)
+
+[2025-12-22 16:36:39] Processing login for username: 'admin'
+[2025-12-22 16:36:39] Password length: 8 characters
+[2025-12-22 16:36:39] Checking if user exists in database...
+[2025-12-22 16:36:39] User 'admin' exists: YES
+[2025-12-22 16:36:39] Expected password: 'admin123'
+[2025-12-22 16:36:39] Provided password matches: YES
+[2025-12-22 16:36:39] SUCCESS: Login successful for user 'admin'
+[2025-12-22 16:36:39] Session ID: o6epvtt335b0d4eelhfmaqoqfb
+[2025-12-22 16:36:39] User data stored in session: Array
+(
+    [id] => 1
+    [username] => admin
+    [full_name] => Administrator
+    [role] => admin
+    [email] => admin@martpos.com
+)
+
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:39:03] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:39:03] Request Method: POST
+[2025-12-22 16:39:03] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:39:03] Content Type: application/json
+[2025-12-22 16:39:03] Raw input received: {"username":"admin","password":"admin123"}
+[2025-12-22 16:39:03] Decoded data: Array
+(
+    [username] => admin
+    [password] => admin123
+)
+
+[2025-12-22 16:39:03] Processing login for username: 'admin'
+[2025-12-22 16:39:03] Password length: 8 characters
+[2025-12-22 16:39:03] Checking if user exists in database...
+[2025-12-22 16:39:03] User 'admin' exists: YES
+[2025-12-22 16:39:03] Expected password: 'admin123'
+[2025-12-22 16:39:03] Provided password matches: YES
+[2025-12-22 16:39:03] SUCCESS: Login successful for user 'admin'
+[2025-12-22 16:39:03] Session ID: 1qb29b31t1aosihi5d137o8u7g
+[2025-12-22 16:39:03] User data stored in session: Array
+(
+    [id] => 1
+    [username] => admin
+    [full_name] => Administrator
+    [role] => admin
+    [email] => admin@martpos.com
+)
+
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:39:21] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:39:21] Request Method: POST
+[2025-12-22 16:39:21] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:39:21] Content Type: application/json
+[2025-12-22 16:39:21] Raw input received: {"username":"mujeeb","password":"mujeeb123"}
+[2025-12-22 16:39:21] Decoded data: Array
+(
+    [username] => mujeeb
+    [password] => mujeeb123
+)
+
+[2025-12-22 16:39:21] Processing login for username: 'mujeeb'
+[2025-12-22 16:39:21] Password length: 9 characters
+[2025-12-22 16:39:21] Checking if user exists in database...
+[2025-12-22 16:39:21] User 'mujeeb' exists: NO
+[2025-12-22 16:39:21] FAILURE: Invalid credentials for user 'mujeeb'
+[2025-12-22 16:39:21] Available users: admin, manager, cashier1, test
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:40:17] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:40:17] Request Method: POST
+[2025-12-22 16:40:17] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:40:17] Content Type: application/json
+[2025-12-22 16:40:17] Raw input received: {"username":"mujeeb","password":"mujeeb"}
+[2025-12-22 16:40:17] Decoded data: Array
+(
+    [username] => mujeeb
+    [password] => mujeeb
+)
+
+[2025-12-22 16:40:17] Processing login for username: 'mujeeb'
+[2025-12-22 16:40:17] Password length: 6 characters
+[2025-12-22 16:40:17] Checking if user exists in database...
+[2025-12-22 16:40:17] User 'mujeeb' exists: NO
+[2025-12-22 16:40:17] FAILURE: Invalid credentials for user 'mujeeb'
+[2025-12-22 16:40:17] Available users: admin, manager, cashier1, test
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:40:22] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:40:22] Request Method: POST
+[2025-12-22 16:40:22] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:40:22] Content Type: application/json
+[2025-12-22 16:40:22] Raw input received: {"username":"mujeeb@mart.com","password":"mujeeb"}
+[2025-12-22 16:40:22] Decoded data: Array
+(
+    [username] => mujeeb@mart.com
+    [password] => mujeeb
+)
+
+[2025-12-22 16:40:22] Processing login for username: 'mujeeb@mart.com'
+[2025-12-22 16:40:22] Password length: 6 characters
+[2025-12-22 16:40:22] Checking if user exists in database...
+[2025-12-22 16:40:22] User 'mujeeb@mart.com' exists: NO
+[2025-12-22 16:40:22] FAILURE: Invalid credentials for user 'mujeeb@mart.com'
+[2025-12-22 16:40:22] Available users: admin, manager, cashier1, test
+=== NEW DEBUG SESSION ===
+[2025-12-22 16:40:24] === LOGIN.PH ACCESSED ===
+[2025-12-22 16:40:24] Request Method: POST
+[2025-12-22 16:40:24] Request URI: /mart-pos/api/auth/login.php
+[2025-12-22 16:40:24] Content Type: application/json
+[2025-12-22 16:40:24] Raw input received: {"username":"mujeeb@mart.com","password":"mujeeb"}
+[2025-12-22 16:40:24] Decoded data: Array
+(
+    [username] => mujeeb@mart.com
+    [password] => mujeeb
+)
+
+[2025-12-22 16:40:24] Processing login for username: 'mujeeb@mart.com'
+[2025-12-22 16:40:24] Password length: 6 characters
+[2025-12-22 16:40:24] Checking if user exists in database...
+[2025-12-22 16:40:24] User 'mujeeb@mart.com' exists: NO
+[2025-12-22 16:40:24] FAILURE: Invalid credentials for user 'mujeeb@mart.com'
+[2025-12-22 16:40:24] Available users: admin, manager, cashier1, test

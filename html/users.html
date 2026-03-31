@@ -1,0 +1,193 @@
+<link rel="stylesheet" href="../css/users.css">
+<script src="../js/users.js" defer></script>
+
+<div class="users-container">
+    <div class="users-header">
+        <h2>Users & Permissions</h2>
+        <div class="users-actions">
+            <button class="btn btn-primary" id="addUserBtn">
+                <i class="fas fa-user-plus"></i> Add User
+            </button>
+            <button class="btn" id="importUsers">
+                <i class="fas fa-file-import"></i> Import
+            </button>
+            <button class="btn" id="exportUsers">
+                <i class="fas fa-file-export"></i> Export
+            </button>
+        </div>
+    </div>
+
+    <div class="users-stats">
+        <div class="user-stat">
+            <div class="user-stat-value">24</div>
+            <div class="user-stat-label">Total Users</div>
+        </div>
+        <div class="user-stat">
+            <div class="user-stat-value">18</div>
+            <div class="user-stat-label">Active Users</div>
+        </div>
+        <div class="user-stat">
+            <div class="user-stat-value">2</div>
+            <div class="user-stat-label">Admins</div>
+        </div>
+        <div class="user-stat">
+            <div class="user-stat-value">12</div>
+            <div class="user-stat-label">Cashiers</div>
+        </div>
+    </div>
+
+    <div class="user-roles">
+        <h5>User Roles</h5>
+        <div class="roles-grid">
+            <div class="role-card admin active" data-role="all">
+                <div class="role-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="role-name">All Users</div>
+                <div class="role-count">24 users</div>
+            </div>
+            <div class="role-card admin" data-role="admin">
+                <div class="role-icon">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <div class="role-name">Administrator</div>
+                <div class="role-count">2 users</div>
+            </div>
+            <div class="role-card manager" data-role="manager">
+                <div class="role-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="role-name">Manager</div>
+                <div class="role-count">4 users</div>
+            </div>
+            <div class="role-card cashier" data-role="cashier">
+                <div class="role-icon">
+                    <i class="fas fa-cash-register"></i>
+                </div>
+                <div class="role-name">Cashier</div>
+                <div class="role-count">12 users</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="users-table-container">
+        <table class="users-table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Phone</th>
+                    <th>Last Login</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="usersTableBody">
+                <!-- Users will be loaded here -->
+                <tr>
+                    <td colspan="7" class="text-center">Loading users...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="permissions-section">
+        <h5>Role Permissions</h5>
+        <div class="permissions-grid" id="permissionsGrid">
+            <!-- Permissions will be loaded here -->
+        </div>
+    </div>
+
+    <div class="audit-log">
+        <h5><i class="fas fa-history"></i> Audit Log</h5>
+        <div id="auditLog">
+            <!-- Audit log will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- User Form Modal -->
+<div class="modal" id="userModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Add New User</h3>
+            <button class="modal-close" onclick="usersModule.closeUserModal()">&times;</button>
+        </div>
+        <form id="userForm" class="user-form">
+            <div class="avatar-upload">
+                <div class="avatar-preview">
+                    <div class="avatar-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <img id="avatarPreview" alt="Avatar Preview">
+                    <div class="avatar-change">Change</div>
+                </div>
+                <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+            </div>
+            
+            <div class="form-group">
+                <label for="userName">Full Name *</label>
+                <input type="text" id="userName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="userEmail">Email Address *</label>
+                <input type="email" id="userEmail" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="userPhone">Phone Number</label>
+                <input type="tel" id="userPhone">
+            </div>
+            
+            <div class="form-group">
+                <label for="userRole">Role *</label>
+                <div class="role-selection-grid">
+                    <div class="role-option-btn admin" data-role="admin">
+                        <i class="fas fa-user-cog"></i>
+                        <div>Admin</div>
+                    </div>
+                    <div class="role-option-btn manager" data-role="manager">
+                        <i class="fas fa-user-tie"></i>
+                        <div>Manager</div>
+                    </div>
+                    <div class="role-option-btn cashier" data-role="cashier">
+                        <i class="fas fa-cash-register"></i>
+                        <div>Cashier</div>
+                    </div>
+                    <div class="role-option-btn" data-role="staff">
+                        <i class="fas fa-user"></i>
+                        <div>Staff</div>
+                    </div>
+                </div>
+                <input type="hidden" id="userRole">
+            </div>
+            
+            <div class="form-group">
+                <label for="userStatus">Status</label>
+                <select id="userStatus">
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="pending">Pending</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password *</label>
+                <input type="password" id="confirm_password" required>
+            </div>
+            
+            <input type="hidden" id="userId">
+        </form>
+        <div class="modal-footer">
+            <button class="btn" onclick="usersModule.closeUserModal()">Cancel</button>
+            <button type="submit" form="userForm" class="btn btn-primary">Save User</button>
+        </div>
+    </div>
+</div>

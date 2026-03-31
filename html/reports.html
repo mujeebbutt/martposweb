@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - Mart POS</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../css/reports.css">
+    
+    <!-- Main CSS (if exists) -->
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="reports-container">
+        <!-- Reports Header -->
+        <div class="reports-header">
+            <h2><i class="fas fa-chart-bar me-2"></i>Reports & Analytics</h2>
+            <div class="reports-actions">
+                <button class="btn btn-primary" id="generateReport">
+                    <i class="fas fa-sync me-2"></i>Generate Report
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-outline-primary dropdown-toggle" type="button" id="quickReportsDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-bolt me-2"></i>Quick Reports
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="quickReportsDropdown">
+                        <li><a class="dropdown-item" href="#" data-quick-report="today"><i class="fas fa-sun me-2"></i>Today's Sales</a></li>
+                        <li><a class="dropdown-item" href="#" data-quick-report="yesterday"><i class="fas fa-calendar-day me-2"></i>Yesterday's Report</a></li>
+                        <li><a class="dropdown-item" href="#" data-quick-report="this-week"><i class="fas fa-calendar-week me-2"></i>This Week</a></li>
+                        <li><a class="dropdown-item" href="#" data-quick-report="this-month"><i class="fas fa-calendar me-2"></i>This Month</a></li>
+                        <li><a class="dropdown-item" href="#" data-quick-report="this-year"><i class="fas fa-calendar-alt me-2"></i>This Year</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" data-quick-report="low-stock"><i class="fas fa-exclamation-triangle me-2"></i>Low Stock Alert</a></li>
+                        <li><a class="dropdown-item" href="#" data-quick-report="top-products"><i class="fas fa-star me-2"></i>Top Products</a></li>
+                    </ul>
+                </div>
+                <button class="btn btn-outline-primary" id="scheduleReport">
+                    <i class="fas fa-calendar-alt me-2"></i>Schedule
+                </button>
+                <button class="btn btn-outline-primary" id="saveTemplate">
+                    <i class="fas fa-save me-2"></i>Save Template
+                </button>
+            </div>
+        </div>
+
+        <!-- Report Types Grid -->
+        <div class="report-types-section">
+            <h4 class="section-title"><i class="fas fa-file-alt me-2"></i>Report Types</h4>
+            <div class="report-types" id="reportTypes">
+                <!-- Report types will be dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <div class="filters-header">
+                <h4><i class="fas fa-filter me-2"></i>Report Filters</h4>
+                <div class="filter-actions">
+                    <button class="btn btn-sm btn-outline-secondary" id="clearAllFilters">
+                        <i class="fas fa-broom me-1"></i>Clear All
+                    </button>
+                    <button class="btn btn-sm btn-primary" id="applyReportFilters">
+                        <i class="fas fa-check me-1"></i>Apply Filters
+                    </button>
+                </div>
+            </div>
+            
+            <div class="filters-body">
+                <div class="row">
+                    <!-- Date Filters -->
+                    <div class="col-md-4">
+                        <div class="filter-group">
+                            <label class="filter-label"><i class="fas fa-calendar me-1"></i>Date Range</label>
+                            <div class="date-filters">
+                                <div class="mb-2">
+                                    <label class="form-label">From Date</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-calendar-minus"></i></span>
+                                        <input type="date" id="reportDateFrom" class="form-control" value="">
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">To Date</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-calendar-plus"></i></span>
+                                        <input type="date" id="reportDateTo" class="form-control" value="">
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Compare With</label>
+                                    <select id="comparePeriod" class="form-select">
+                                        <option value="">No Comparison</option>
+                                        <option value="previous_period">Previous Period</option>
+                                        <option value="previous_week">Previous Week</option>
+                                        <option value="previous_month">Previous Month</option>
+                                        <option value="previous_year">Previous Year</option>
+                                        <option value="custom">Custom Range</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category & Status Filters -->
+                    <div class="col-md-4">
+                        <div class="filter-group">
+                            <label class="filter-label"><i class="fas fa-tags me-1"></i>Category & Status</label>
+                            <div class="mb-3">
+                                <label class="form-label">Product Category</label>
+                                <select id="reportCategory" class="form-select">
+                                    <option value="">All Categories</option>
+                                    <option value="Grocery">Grocery</option>
+                                    <option value="Beverages">Beverages</option>
+                                    <option value="Snacks & Chips">Snacks & Chips</option>
+                                    <option value="Dairy Products">Dairy Products</option>
+                                    <option value="Bakery">Bakery</option>
+                                    <option value="Fruits & Vegetables">Fruits & Vegetables</option>
+                                    <option value="Personal Care">Personal Care</option>
+                                    <option value="Cleaning Supplies">Cleaning Supplies</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Sale Status</label>
+                                <select id="reportStatus" class="form-select">
+                                    <option value="">All Status</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="cancelled">Cancelled</option>
+                                    <option value="refunded">Refunded</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Payment Method</label>
+                                <select id="paymentMethod" class="form-select">
+                                    <option value="">All Methods</option>
+                                    <option value="cash">Cash</option>
+                                    <option value="card">Card</option>
+                                    <option value="upi">UPI</option>
+                                    <option value="bank_transfer">Bank Transfer</option>
+                                    <option value="credit">Credit</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grouping & Display Options -->
+                    <div class="col-md-4">
+                        <div class="filter-group">
+                            <label class="filter-label"><i class="fas fa-chart-pie me-1"></i>Display Options</label>
+                            <div class="mb-3">
+                                <label class="form-label">Group By</label>
+                                <select id="groupBy" class="form-select">
+                                    <option value="day">Day</option>
+                                    <option value="week">Week</option>
+                                    <option value="month">Month</option>
+                                    <option value="year">Year</option>
+                                    <option value="category">Category</option>
+                                    <option value="product">Product</option>
+                                    <option value="customer">Customer</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Sort By</label>
+                                <select id="sortBy" class="form-select">
+                                    <option value="date">Date</option>
+                                    <option value="sales">Sales Amount</option>
+                                    <option value="quantity">Quantity</option>
+                                    <option value="profit">Profit</option>
+                                    <option value="name">Name</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Sort Order</label>
+                                <select id="sortOrder" class="form-select">
+                                    <option value="desc">Descending</option>
+                                    <option value="asc">Ascending</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Items Per Page</label>
+                                <select id="pageLimit" class="form-select">
+                                    <option value="10">10 items</option>
+                                    <option value="25" selected>25 items</option>
+                                    <option value="50">50 items</option>
+                                    <option value="100">100 items</option>
+                                    <option value="500">500 items</option>
+                                    <option value="0">All items</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Filters (Collapsible) -->
+                <div class="advanced-filters">
+                    <button class="btn btn-link" type="button" data-bs-toggle="collapse" data-bs-target="#advancedFiltersCollapse">
+                        <i class="fas fa-chevron-down me-1"></i>Advanced Filters
+                    </button>
+                    <div class="collapse" id="advancedFiltersCollapse">
+                        <div class="card card-body mt-2">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Min Sales Amount</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" id="minAmount" class="form-control" placeholder="0">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Max Sales Amount</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" id="maxAmount" class="form-control" placeholder="100000">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Min Quantity</label>
+                                        <input type="number" id="minQuantity" class="form-control" placeholder="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Customer Type</label>
+                                        <select id="customerType" class="form-select">
+                                            <option value="">All Types</option>
+                                            <option value="retail">Retail</option>
+                                            <option value="wholesale">Wholesale</option>
+                                            <option value="corporate">Corporate</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="lowStockOnly">
+                                        <label class="form-check-label" for="lowStockOnly">
+                                            Show Low Stock Items Only (Below Reorder Level)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="outOfStockOnly">
+                                        <label class="form-check-label" for="outOfStockOnly">
+                                            Show Out of Stock Items Only
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Report Area -->
+        <div class="report-main-area">
+            <!-- Report Preview -->
+            <div class="report-preview-section">
+                <div class="section-header">
+                    <h4><i class="fas fa-file-pdf me-2"></i>Report Preview</h4>
+                    <div class="section-actions">
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-primary" onclick="reportsModule.printReport()">
+                                <i class="fas fa-print"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-primary" onclick="reportsModule.downloadPDF()">
+                                <i class="fas fa-file-pdf"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-primary" onclick="reportsModule.downloadExcel()">
+                                <i class="fas fa-file-excel"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="report-preview" id="reportPreview">
+                    <!-- Report will be loaded here -->
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-chart-line fa-4x"></i>
+                        </div>
+                        <h4>No Report Selected</h4>
+                        <p class="text-muted">Select a report type from above to generate analytics</p>
+                        <button class="btn btn-primary" onclick="reportsModule.selectReport('sales')">
+                            <i class="fas fa-play me-2"></i>Generate Sales Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="section-header">
+                    <h4><i class="fas fa-chart-bar me-2"></i>Visual Analytics</h4>
+                    <div class="section-actions">
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-secondary" onclick="reportsModule.toggleCharts('all')">All</button>
+                            <button class="btn btn-outline-secondary" onclick="reportsModule.toggleCharts('trend')">Trend</button>
+                            <button class="btn btn-outline-secondary" onclick="reportsModule.toggleCharts('distribution')">Distribution</button>
+                            <button class="btn btn-outline-secondary" onclick="reportsModule.toggleCharts('comparison')">Comparison</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="report-charts" id="reportCharts">
+                    <!-- Charts will be loaded here -->
+                    <div class="empty-charts">
+                        <i class="fas fa-chart-pie fa-3x"></i>
+                        <p>Charts will appear here after generating a report</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="export-section">
+            <div class="section-header">
+                <h4><i class="fas fa-download me-2"></i>Export Options</h4>
+            </div>
+            <div class="export-content">
+                <div class="export-format">
+                    <div class="format-label">Select Format:</div>
+                    <div class="format-options">
+                        <div class="format-option pdf active" data-format="pdf" title="PDF Format">
+                            <div class="format-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="format-name">PDF</div>
+                        </div>
+                        <div class="format-option excel" data-format="excel" title="Excel Format">
+                            <div class="format-icon">
+                                <i class="fas fa-file-excel"></i>
+                            </div>
+                            <div class="format-name">Excel</div>
+                        </div>
+                        <div class="format-option csv" data-format="csv" title="CSV Format">
+                            <div class="format-icon">
+                                <i class="fas fa-file-csv"></i>
+                            </div>
+                            <div class="format-name">CSV</div>
+                        </div>
+                        <div class="format-option json" data-format="json" title="JSON Format">
+                            <div class="format-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="format-name">JSON</div>
+                        </div>
+                        <div class="format-option print" data-format="print" title="Print">
+                            <div class="format-icon">
+                                <i class="fas fa-print"></i>
+                            </div>
+                            <div class="format-name">Print</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="export-settings">
+                    <div class="mb-2">
+                        <label class="form-label">File Name</label>
+                        <div class="input-group">
+                            <input type="text" id="exportFileName" class="form-control" value="mart_pos_report">
+                            <span class="input-group-text">.pdf</span>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Include in Export</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="includeCharts" checked>
+                            <label class="form-check-label" for="includeCharts">Charts & Graphs</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="includeSummary" checked>
+                            <label class="form-check-label" for="includeSummary">Summary Section</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="includeDetails" checked>
+                            <label class="form-check-label" for="includeDetails">Detailed Data</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="includeFilters">
+                            <label class="form-check-label" for="includeFilters">Applied Filters</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="export-actions">
+                    <button class="btn btn-primary" onclick="reportsModule.exportReport()">
+                        <i class="fas fa-download me-2"></i>Export Report
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="reportsModule.previewExport()">
+                        <i class="fas fa-eye me-2"></i>Preview
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Templates -->
+        <div class="templates-section">
+            <div class="section-header">
+                <h4><i class="fas fa-clipboard-list me-2"></i>Saved Templates</h4>
+                <div class="section-actions">
+                    <button class="btn btn-sm btn-primary" onclick="reportsModule.createNewTemplate()">
+                        <i class="fas fa-plus me-1"></i>New Template
+                    </button>
+                </div>
+            </div>
+            <div class="templates-grid" id="templatesGrid">
+                <!-- Templates will be loaded here -->
+                <div class="template-card" data-template="daily-sales">
+                    <div class="template-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="template-content">
+                        <h6>Daily Sales Report</h6>
+                        <p>Overview of daily sales performance and trends</p>
+                        <div class="template-meta">
+                            <span class="badge bg-primary">Sales</span>
+                            <small class="text-muted">Last used: Today</small>
+                        </div>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-sm btn-outline-primary" onclick="reportsModule.applyTemplate('daily-sales')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="reportsModule.editTemplate('daily-sales')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="weekly-inventory">
+                    <div class="template-icon">
+                        <i class="fas fa-calendar-week"></i>
+                    </div>
+                    <div class="template-content">
+                        <h6>Weekly Inventory Report</h6>
+                        <p>Stock levels, low stock alerts, and reorder needs</p>
+                        <div class="template-meta">
+                            <span class="badge bg-warning">Inventory</span>
+                            <small class="text-muted">Last used: 2 days ago</small>
+                        </div>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-sm btn-outline-primary" onclick="reportsModule.applyTemplate('weekly-inventory')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="reportsModule.editTemplate('weekly-inventory')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="monthly-profit">
+                    <div class="template-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="template-content">
+                        <h6>Monthly Profit & Loss</h6>
+                        <p>Revenue, expenses, and profitability analysis</p>
+                        <div class="template-meta">
+                            <span class="badge bg-success">Financial</span>
+                            <small class="text-muted">Last used: Last month</small>
+                        </div>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-sm btn-outline-primary" onclick="reportsModule.applyTemplate('monthly-profit')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="reportsModule.editTemplate('monthly-profit')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="customer-analytics">
+                    <div class="template-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="template-content">
+                        <h6>Customer Analytics</h6>
+                        <p>Customer behavior, retention, and segmentation</p>
+                        <div class="template-meta">
+                            <span class="badge bg-info">Customer</span>
+                            <small class="text-muted">Last used: 1 week ago</small>
+                        </div>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-sm btn-outline-primary" onclick="reportsModule.applyTemplate('customer-analytics')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="reportsModule.editTemplate('customer-analytics')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="product-performance">
+                    <div class="template-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="template-content">
+                        <h6>Product Performance</h6>
+                        <p>Top selling products and profitability analysis</p>
+                        <div class="template-meta">
+                            <span class="badge bg-danger">Products</span>
+                            <small class="text-muted">Last used: 3 days ago</small>
+                        </div>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-sm btn-outline-primary" onclick="reportsModule.applyTemplate('product-performance')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="reportsModule.editTemplate('product-performance')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="template-card new-template" onclick="reportsModule.createNewTemplate()">
+                    <div class="template-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="template-content">
+                        <h6>Create New Template</h6>
+                        <p>Save current report settings as template</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Reports -->
+        <div class="recent-reports-section">
+            <div class="section-header">
+                <h4><i class="fas fa-history me-2"></i>Recent Reports</h4>
+                <div class="section-actions">
+                    <button class="btn btn-sm btn-outline-secondary" onclick="reportsModule.clearRecentReports()">
+                        <i class="fas fa-trash me-1"></i>Clear History
+                    </button>
+                </div>
+            </div>
+            <div class="recent-reports-list" id="recentReportsList">
+                <!-- Recent reports will be loaded here -->
+                <div class="recent-report-item">
+                    <div class="report-icon">
+                        <i class="fas fa-chart-line text-primary"></i>
+                    </div>
+                    <div class="report-details">
+                        <h6>Sales Report - Today</h6>
+                        <p class="text-muted mb-1">Generated: Today, 10:30 AM</p>
+                        <small class="text-muted">Period: Today | Filter: All Categories</small>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn btn-sm btn-outline-primary" onclick="reportsModule.loadRecentReport(1)">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="metrics-section">
+            <h4><i class="fas fa-tachometer-alt me-2"></i>Performance Metrics</h4>
+            <div class="metrics-grid" id="performanceMetrics">
+                <!-- Metrics will be loaded here -->
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>0</h3>
+                        <p>Total Orders Today</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>₹0.00</h3>
+                        <p>Revenue Today</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>0</h3>
+                        <p>Low Stock Items</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>0</h3>
+                        <p>New Customers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Save Template Modal -->
+    <div class="modal fade" id="saveTemplateModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-save me-2"></i>Save Report Template</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Template Name</label>
+                        <input type="text" id="templateName" class="form-control" placeholder="e.g., Daily Sales Report">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea id="templateDescription" class="form-control" rows="3" placeholder="Brief description of this template..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select id="templateCategory" class="form-select">
+                            <option value="sales">Sales</option>
+                            <option value="inventory">Inventory</option>
+                            <option value="financial">Financial</option>
+                            <option value="customers">Customers</option>
+                            <option value="products">Products</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="setAsDefault">
+                        <label class="form-check-label" for="setAsDefault">
+                            Set as default template for this report type
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="reportsModule.saveTemplate()">Save Template</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Report Modal -->
+    <div class="modal fade" id="scheduleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-calendar-alt me-2"></i>Schedule Report</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Report Type</label>
+                                <select id="scheduledReportType" class="form-select">
+                                    <option value="sales">Sales Report</option>
+                                    <option value="inventory">Inventory Report</option>
+                                    <option value="financial">Financial Report</option>
+                                    <option value="customers">Customer Report</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Frequency</label>
+                                <select id="scheduleFrequency" class="form-select">
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                    <option value="quarterly">Quarterly</option>
+                                    <option value="yearly">Yearly</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Schedule Time</label>
+                                <input type="time" id="scheduleTime" class="form-control" value="09:00">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Delivery Method</label>
+                                <select id="deliveryMethod" class="form-select">
+                                    <option value="email">Email</option>
+                                    <option value="download">Auto Download</option>
+                                    <option value="notification">System Notification</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Recipients (Email)</label>
+                                <input type="text" id="scheduleRecipients" class="form-control" placeholder="email@example.com">
+                                <small class="text-muted">Separate multiple emails with commas</small>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="includeChartsSchedule">
+                                <label class="form-check-label" for="includeChartsSchedule">
+                                    Include charts in scheduled report
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Format</label>
+                        <div class="format-options-small">
+                            <div class="format-option-small pdf active" data-format="pdf">PDF</div>
+                            <div class="format-option-small excel" data-format="excel">Excel</div>
+                            <div class="format-option-small csv" data-format="csv">CSV</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="reportsModule.createSchedule()">Schedule Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Preview Modal -->
+    <div class="modal fade" id="exportPreviewModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-eye me-2"></i>Export Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="exportPreviewContent">
+                        <!-- Export preview will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="reportsModule.exportReport()">Download</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3">Generating Report...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/reports.js" defer></script>
+    
+    <!-- If you have a global main.js -->
+    <script src="../js/main.js" defer></script>
+</body>
+</html>

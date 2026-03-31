@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /mart-pos/
+
+# If the requested file/directory exists, serve it directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Otherwise, route API requests through php/api/
+RewriteRule ^api/(.*)$ php/api/$1 [L,QSA]
